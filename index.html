@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JCOGENIUS INFORMÁTICA - Soluções em TI: Criação de sites, Recuperação de dados (HDD, SSD, Pen Drive), Infraestrutura de redes. Atendimento: José Carlos - WhatsApp 11 96692-2480">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<title>JCOGENIUS INFORMÁTICA | Soluções em TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#fafafa;--bg-elev:#ffffff;--fg:#1a1a2e;--fg-dim:#4a4a6a;--fg-muted:#8888a0;
+  --primary:#1e3a5f;--primary-light:#2d5a8a;--primary-dark:#0f2440;--primary-glow:#1e3a5f33;
+  --accent:#00b4d8;--accent-light:#48cae4;--accent-glow:#00b4d840;
+  --warm:#ff6b35;--warm-light:#ff9f1c;--warm-glow:#ff6b3533;
+  --success:#06d6a0;--success-glow:#06d6a033;
+  --card:#ffffff;--card-border:#e0e0e8;--border:#e8e8f0;--shadow:0 4px 24px rgba(30,58,95,0.08);
+  --shadow-lg:0 12px 48px rgba(30,58,95,0.12);--shadow-xl:0 24px 64px rgba(30,58,95,0.16);
+  --font-ui:'Inter',sans-serif;--font-display:'Space Grotesk',sans-serif;
+  --radius:8px;--radius-lg:16px;--radius-xl:24px;--transition:200ms ease;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1117;--bg-elev:#161b22;--fg:#e6edf3;--fg-dim:#8b949e;--fg-muted:#6e7681;
+    --primary:#48cae4;--primary-light:#7de0f4;--primary-dark:#00b4d8;--primary-glow:#48cae433;
+    --accent:#00b4d8;--accent-light:#48cae4;--accent-glow:#00b4d840;
+    --warm:#ff9f1c;--warm-light:#ffb74d;--warm-glow:#ff9f1c33;
+    --success:#06d6a0;--success-glow:#06d6a033;
+    --card:#161b22;--card-border:#30363d;--border:#30363d;--shadow:0 4px 24px rgba(0,0,0,0.3);
+    --shadow-lg:0 12px 48px rgba(0,0,0,0.4);--shadow-xl:0 24px 64px rgba(0,0,0,0.5);
+  }
+}
+*, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*, *::before, *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--fg);line-height:1.7;min-height:100vh}
+.container{width:min(100%,1200px);margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);padding:12px 24px;background:var(--primary);color:#fff;font-weight:600;border-radius:var(--radius);z-index:10000;transition:top var(--transition)}
+.skip-link:focus{top:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+@media (prefers-color-scheme:dark){header{background:rgba(13,17,23,0.95)}}
+header .inner{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--fg)}
+.logo-img{height:56px;width:auto;max-width:280px;object-fit:contain}
+.logo-text{font-family:var(--font-display);font-weight:700;font-size:clamp(0.85rem,2vw,1rem);color:var(--primary);letter-spacing:0.02em}
+.logo-sub{font-family:var(--font-ui);font-size:clamp(0.65rem,1.5vw,0.75rem);color:var(--fg-dim);font-weight:400}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{color:var(--fg-dim);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color var(--transition);position:relative}
+nav a::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width var(--transition)}
+nav a:hover,nav a:focus{color:var(--primary);outline:none}
+nav a:hover::after,nav a:focus::after{width:100%}
+.mobile-toggle{display:none;background:none;border:1px solid var(--border);padding:10px 14px;border-radius:var(--radius);color:var(--fg);cursor:pointer}
+@media (max-width:768px){
+  .mobile-toggle{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--bg-elev);border-bottom:1px solid var(--border);padding:24px;display:none;flex-direction:column;gap:16px}
+  nav.open{display:flex}
+  nav ul{flex-direction:column;gap:16px}
+  nav a{font-size:1rem;padding:8px 0}
+}
+
+/* Hero */
+.hero{min-height:calc(100vh - 80px);display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,var(--primary-glow) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,var(--accent-glow) 0%,transparent 40%);pointer-events:none;opacity:0.6}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:0.8rem;color:var(--primary);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:24px;padding:10px 20px;border:1px solid var(--primary);border-radius:100px;background:var(--primary-glow);animation:fade-up 0.8s ease-out backwards}
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.5rem,5vw,4rem);line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px;color:var(--fg)}
+.hero h1 span{color:var(--primary)}
+.hero-tagline{font-size:clamp(1.1rem,2.5vw,1.35rem);color:var(--fg-dim);margin-bottom:36px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px;animation:fade-up 1s ease-out 0.3s backwards}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;font-weight:600;font-size:0.9rem;letter-spacing:0.02em;text-decoration:none;border-radius:var(--radius);border:2px solid transparent;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-outline{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn-outline:hover{background:var(--primary-glow);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--fg-dim);border-color:var(--border)}
+.btn-ghost:hover{color:var(--fg);border-color:var(--fg-muted);background:var(--bg-elev)}
+.btn-warm{background:var(--warm);color:#fff;border-color:var(--warm);box-shadow:var(--warm-glow)}
+.btn-warm:hover{background:var(--warm-light);transform:translateY(-2px);box-shadow:0 8px 32px var(--warm-glow)}
+.btn-lg{padding:20px 40px;font-size:1rem}
+
+/* Sections */
+section{padding:100px 0}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-block;font-weight:600;font-size:0.75rem;color:var(--primary);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;position:relative}
+.section-tag::before,.section-tag::after{content:"";position:absolute;top:50%;width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--primary));transform:translateY(-50%)}
+.section-tag::before{left:-56px}.section-tag::after{right:-56px}
+.section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4vw,2.75rem);line-height:1.2;letter-spacing:-0.01em;color:var(--fg);position:relative;display:inline-block}
+.section-title::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:60px;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px}
+
+/* Services Grid */
+.services{background:linear-gradient(180deg,transparent,var(--primary-glow),transparent);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.service-card{position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-xl);padding:40px 32px;transition:all var(--transition);overflow:hidden;display:flex;flex-direction:column}
+.service-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.service-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:var(--shadow-xl)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:64px;height:64px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:1.75rem;flex-shrink:0}
+.service-icon-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff}
+.service-icon-accent{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff}
+.service-icon-warm{background:linear-gradient(135deg,var(--warm),var(--warm-light));color:#fff}
+.service-icon-success{background:linear-gradient(135deg,var(--success),#12e8b3);color:#fff}
+.service-card h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;margin-bottom:12px;color:var(--fg)}
+.service-card p{color:var(--fg-dim);font-size:1rem;line-height:1.7;flex:1;margin-bottom:20px}
+.service-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.service-features span{font-size:0.75rem;font-weight:500;color:var(--primary);background:var(--primary-glow);padding:6px 12px;border-radius:100px;border:1px solid var(--border)}
+
+/* Portfolio / Cases */
+.portfolio{background:var(--bg)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.portfolio-item{position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-xl);overflow:hidden;transition:all var(--transition)}
+.portfolio-item:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:var(--shadow-xl)}
+.portfolio-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--bg),var(--bg-elev));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portfolio-thumb svg{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.portfolio-item:hover .portfolio-thumb svg{transform:scale(1.05)}
+.portfolio-info{padding:28px}
+.portfolio-info h3{font-family:var(--font-display);font-weight:600;font-size:1.25rem;margin-bottom:10px;color:var(--fg)}
+.portfolio-info p{color:var(--fg-dim);font-size:0.95rem;margin-bottom:16px;line-height:1.6}
+.portfolio-tech{display:flex;flex-wrap:wrap;gap:8px}
+.portfolio-tech span{font-size:0.7rem;font-weight:500;color:var(--primary);background:var(--primary-glow);padding:5px 10px;border-radius:100px;border:1px solid var(--border)}
+
+/* About */
+.about{background:linear-gradient(180deg,transparent,var(--accent-glow),transparent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-text h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.75rem,3vw,2.25rem);margin-bottom:16px;color:var(--fg);line-height:1.3}
+.about-text p{color:var(--fg-dim);margin-bottom:16px;line-height:1.8}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media (max-width:600px){.about-stats{grid-template-columns:1fr}}
+.stat{text-align:center;padding:24px 20px;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-lg);transition:all var(--transition)}
+.stat:hover{border-color:var(--primary);box-shadow:var(--shadow-lg)}
+.stat-value{font-family:var(--font-display);font-weight:700;font-size:2.5rem;color:var(--primary);line-height:1}
+.stat-label{font-size:0.75rem;color:var(--fg-muted);font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-top:6px;display:block}
+.about-visual{position:relative;border-radius:var(--radius-xl);overflow:hidden;background:var(--card);border:1px solid var(--card-border);box-shadow:var(--shadow-lg);min-height:400px;display:flex;align-items:center;justify-content:center}
+.about-visual svg{width:100%;height:100%;max-width:500px;max-height:400px}
+
+/* Contact */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.contact-info h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.75rem,3vw,2.25rem);margin-bottom:16px;color:var(--fg);line-height:1.3}
+.contact-info p{color:var(--fg-dim);margin-bottom:28px;line-height:1.8}
+.contact-methods{display:flex;flex-direction:column;gap:16px}
+.contact-method{display:flex;align-items:center;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-lg);transition:all var(--transition);text-decoration:none;color:var(--fg)}
+.contact-method:hover{border-color:var(--primary);transform:translateX(8px);box-shadow:var(--shadow-lg)}
+.contact-method svg{width:24px;height:24px;color:var(--primary);flex-shrink:0}
+.contact-method span{font-weight:500;font-size:1rem}
+.contact-method small{color:var(--fg-muted);font-size:0.85rem;margin-left:auto}
+.form-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow)}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-weight:600;font-size:0.85rem;color:var(--fg);margin-bottom:8px}
+.form-group input,.form-group textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;font-family:var(--font-ui);font-size:1rem;color:var(--fg);transition:all var(--transition)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-glow)}
+.form-group textarea{min-height:140px;resize:vertical}
+.form-submit{width:100%;margin-top:8px}
+.form-status{margin-top:16px;padding:14px 18px;border-radius:var(--radius);font-weight:500;display:none}
+.form-status.success{display:block;background:rgba(6,214,160,0.15);border:1px solid var(--success);color:var(--success)}
+.form-status.error{display:block;background:rgba(255,107,53,0.15);border:1px solid var(--warm);color:var(--warm)}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:60px 0 32px;background:var(--bg-elev)}
+.footer-grid{display:grid;grid-template-columns:2fr 1.5fr 1.5fr 1.5fr;gap:48px}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media (max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .logo{margin-bottom:20px}
+.footer-brand p{color:var(--fg-dim);font-size:0.95rem;line-height:1.7;max-width:300px}
+.footer-brand .social{display:flex;gap:12px;margin-top:24px}
+.footer-brand .social a{width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--fg-dim);transition:all var(--transition);text-decoration:none}
+.footer-brand .social a:hover{border-color:var(--primary);color:var(--primary);box-shadow:var(--shadow);transform:translateY(-2px)}
+.footer-brand .social svg{width:20px;height:20px}
+.footer-column h4{font-family:var(--font-display);font-weight:600;font-size:0.95rem;color:var(--fg);margin-bottom:20px;letter-spacing:0.02em}
+.footer-column ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-column a{color:var(--fg-dim);text-decoration:none;font-size:0.95rem;transition:color var(--transition)}
+.footer-column a:hover{color:var(--primary)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:48px;padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:0.8rem;color:var(--fg-muted)}
+.footer-bottom .legal{display:flex;gap:28px}
+.footer-bottom .legal a{color:var(--fg-muted);text-decoration:none;font-size:0.8rem;transition:color var(--transition)}
+.footer-bottom .legal a:hover{color:var(--primary)}
+
+/* WhatsApp Float */
+.whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:1000;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.whatsapp-btn{display:flex;align-items:center;gap:10px;padding:16px 24px;background:#25d366;color:#fff;border-radius:100px;box-shadow:0 8px 32px rgba(37,211,102,0.4);text-decoration:none;font-weight:600;font-size:1rem;transition:all var(--transition);border:none;cursor:pointer}
+.whatsapp-btn:hover{background:#1ebd5a;transform:scale(1.05);box-shadow:0 12px 40px rgba(37,211,102,0.5)}
+.whatsapp-btn svg{width:24px;height:24px;flex-shrink:0}
+@media (max-width:600px){.whatsapp-float{bottom:16px;right:16px;left:16px}.whatsapp-btn{justify-content:center;padding:14px 20px}}
+
+/* Utility */
+.text-center{text-align:center}
+.mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}.mt-4{margin-top:32px}
+.mb-1{margin-bottom:8px}.mb-2{margin-bottom:16px}.mb-3{margin-bottom:24px}.mb-4{margin-bottom:32px}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Pular para o conteúdo principal</a>
+
+<header role="banner">
+<div class="container inner">
+<a href="#" class="logo" aria-label="JCOGENIUS INFORMÁTICA - Início">
+<img src="logo.png" alt="JCOGENIUS INFORMÁTICA" class="logo-img" loading="lazy">
+<span class="logo-text">JCOGENIUS INFORMÁTICA</span>
+<span class="logo-sub">Soluções Completas em Tecnologia da Informação</span>
+</a>
+<nav role="navigation" aria-label="Navegação principal">
+<button class="mobile-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Alternar menu">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+</button>
+<ul id="nav-menu">
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#casos">Casos</a></li>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main" role="main">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-content">
+<div class="hero-badge">Atendimento Rápido • Orçamento Sem Compromisso</div>
+<h1 id="hero-title">Tecnologia que <span>impulsiona</span> seu negócio</h1>
+<p class="hero-tagline">Criação de sites profissionais, recuperação de dados especializada e infraestrutura de redes robusta. Mais de 15 anos resolvendo desafios de TI para empresas de todos os portes.</p>
+<div class="hero-cta">
+<a href="#contato" class="btn btn-primary btn-lg">Falar com Especialista</a>
+<a href="#servicos" class="btn btn-outline btn-lg">Ver Serviços</a>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos" class="services" aria-labelledby="services-title">
+<div class="container">
+<header class="section-header">
+<span class="section-tag">O que fazemos</span>
+<h2 id="services-title" class="section-title">Serviços Especializados</h2>
+</header>
+<div class="services-grid" role="list">
+
+<!-- 1. Criação de Sites -->
+<article class="service-card" role="listitem">
+<div class="service-icon service-icon-primary" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+</div>
+<h3>Criação de Sites & Sistemas Web</h3>
+<p>Sites institucionais, e-commerce, landing pages e sistemas web sob medida. Design responsivo, otimizado para SEO, rápido e seguro. Tecnologias modernas: React, Next.js, WordPress, PHP, Node.js.</p>
+<div class="service-features">
+<span>Sites Responsivos</span>
+<span>E-commerce</span>
+<span>SEO Técnico</span>
+<span>Hospedagem Inclusa</span>
+<span>Manutenção</span>
+</div>
+</article>
+
+<!-- 2. Recuperação de Dados -->
+<article class="service-card" role="listitem">
+<div class="service-icon service-icon-warm" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+</div>
+<h3>Recuperação de Dados</h3>
+<p>Recuperação profissional de HDD, SSD, Pen Drive, Cartões de Memória, RAID e Servidores. Laboratório com sala limpa classe 100. Diagnóstico gratuito. Sigilo absoluto. Atendemos pessoa física e empresas.</p>
+<div class="service-features">
+<span>HDD / SSD</span>
+<span>Pen Drive / Cartões</span>
+<span>RAID / Servidores</span>
+<span>Sala Limpa</span>
+<span>Diagnóstico Grátis</span>
+</div>
+</article>
+
+<!-- 3. Infraestrutura de Redes -->
+<article class="service-card" role="listitem">
+<div class="service-icon service-icon-accent" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20M12 2a15.3 15.3 0 0 0 4 10 15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0-4-10 15.3 15.3 0 0 0 4-10z"></path></svg>
+</div>
+<h3>Infraestrutura de Redes & Internet</h3>
+<p>Projeto, instalação e manutenção de redes cabeadas e wireless. Cabeamento estruturado (Cat6, Cat6a, Fibra Óptica), roteadores, switches, access points, VPN, firewall, monitoramento 24/7. Certificação Fluke.</p>
+<div class="service-features">
+<span>Cabeamento Estruturado</span>
+<span>Fibra Óptica</span>
+<span>Wi-Fi Corporativo</span>
+<span>VPN / Firewall</span>
+<span>Monitoramento 24/7</span>
+</div>
+</article>
+
+<!-- 4. Suporte & Manutenção -->
+<article class="service-card" role="listitem">
+<div class="service-icon service-icon-success" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+</div>
+<h3>Suporte & Manutenção TI</h3>
+<p>Suporte técnico presencial e remoto para estações de trabalho, servidores, impressoras e periféricos. Contratos mensais (SLA) ou avulso. Backup gerenciado, antivírus corporativo, atualizações e preventiva.</p>
+<div class="service-features">
+<span>Suporte Remoto</span>
+<span>Presencial SP/Grande SP</span>
+<span>Contratos SLA</span>
+<span>Backup Gerenciado</span>
+<span>Preventiva Mensal</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO / CASES -->
+<section id="casos" class="portfolio" aria-labelledby="portfolio-title">
+<div class="container">
+<header class="section-header">
+<span class="section-tag">Projetos recentes</span>
+<h2 id="portfolio-title" class="section-title">Casos de Sucesso</h2>
+</header>
+<div class="portfolio-grid" role="list">
+
+<!-- Case 1: Site -->
+<article class="portfolio-item" role="listitem" tabindex="0">
+<div class="portfolio-thumb" aria-hidden="true">
+<svg viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dashboard de site responsivo">
+<rect width="600" height="375" fill="#f0f4f8"/>
+<rect x="40" y="30" width="520" height="315" rx="8" fill="#fff" stroke="#e0e0e8" stroke-width="2"/>
+<rect x="60" y="50" width="200" height="28" rx="4" fill="#1e3a5f"/>
+<rect x="60" y="100" width="480" height="4" rx="2" fill="#e8e8f0"/>
+<rect x="60" y="120" width="140" height="16" rx="3" fill="#1a1a2e"/>
+<rect x="60" y="150" width="300" height="12" rx="2" fill="#8888a0"/>
+<rect x="60" y="175" width="250" height="12" rx="2" fill="#8888a0"/>
+<rect x="60" y="210" width="480" height="120" rx="4" fill="#f8f9fc" stroke="#e8e8f0"/>
+<rect x="80" y="230" width="120" height="80" rx="4" fill="#1e3a5f" opacity="0.1"/>
+<rect x="220" y="230" width="120" height="80" rx="4" fill="#00b4d8" opacity="0.1"/>
+<rect x="360" y="230" width="120" height="80" rx="4" fill="#ff6b35" opacity="0.1"/>
+<text x="300" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8888a0">Layout Responsivo • SEO • Performance</text>
+</svg>
+</div>
+<div class="portfolio-info">
+<h3>Site Institucional + E-commerce</h3>
+<p>Desenvolvimento completo para rede varejista: catálogo 500+ produtos, integração ERP, pagamentos, área do cliente. 40% aumento em conversão mobile.</p>
+<div class="portfolio-tech"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Stripe</span><span>Vercel</span></div>
+</div>
+</article>
+
+<!-- Case 2: Recuperação de Dados -->
+<article class="portfolio-item" role="listitem" tabindex="0">
+<div class="portfolio-thumb" aria-hidden="true">
+<svg viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Recuperação de dados HDD SSD">
+<rect width="600" height="375" fill="#fff8f0"/>
+<rect x="40" y="30" width="520" height="315" rx="8" fill="#fff" stroke="#ffd8c0" stroke-width="2"/>
+<circle cx="300" cy="150" r="80" fill="none" stroke="#ff6b35" stroke-width="3" stroke-dasharray="10 5"/>
+<circle cx="300" cy="150" r="50" fill="#ff6b35" opacity="0.1"/>
+<path d="M300 90V210M240 150H360" stroke="#ff6b35" stroke-width="3" stroke-linecap="round"/>
+<rect x="150" y="240" width="100" height="60" rx="6" fill="#fff3ed" stroke="#ffd8c0"/>
+<rect x="270" y="240" width="100" height="60" rx="6" fill="#fff3ed" stroke="#ffd8c0"/>
+<rect x="390" y="240" width="100" height="60" rx="6" fill="#fff3ed" stroke="#ffd8c0"/>
+<text x="200" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#ff6b35" font-weight="600">HDD</text>
+<text x="320" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#ff6b35" font-weight="600">SSD</text>
+<text x="440" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#ff6b35" font-weight="600">PEN DRIVE</text>
+<text x="300" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8888a0">Taxa de sucesso 97% • Sala Limpa</text>
+</svg>
+</div>
+<div class="portfolio-info">
+<h3>Recuperação Crítica - Servidor RAID 5</h3>
+<p>Empresa do setor financeiro: 3 discos falharam simultaneamente. Recuperação em sala limpa, reconstrução do array, 100% dos dados restaurados em 48h.</p>
+<div class="portfolio-tech"><span>RAID 5</span><span>Sala Limpa</span><span>48h</span><span>100% Dados</span></div>
+</div>
+</article>
+
+<!-- Case 3: Rede -->
+<article class="portfolio-item" role="listitem" tabindex="0">
+<div class="portfolio-thumb" aria-hidden="true">
+<svg viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Infraestrutura de rede global">
+<rect width="600" height="375" fill="#e8f4fd"/>
+<rect x="40" y="30" width="520" height="315" rx="8" fill="#fff" stroke="#b8e0f8" stroke-width="2"/>
+<!-- Globo -->
+<circle cx="300" cy="160" r="90" fill="none" stroke="#1e3a5f" stroke-width="2" opacity="0.3"/>
+<circle cx="300" cy="160" r="85" fill="#1e3a5f" opacity="0.08"/>
+<!-- Linhas de conexão -->
+<path d="M300 70Q380 100 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M300 70Q220 100 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M300 250Q380 220 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M300 250Q220 220 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M410 160Q355 130 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M190 160Q245 130 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M410 160Q355 190 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M190 160Q245 190 300 160" stroke="#00b4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+<!-- Pontos de conexão -->
+<circle cx="300" cy="70" r="6" fill="#00b4d8"/>
+<circle cx="300" cy="250" r="6" fill="#00b4d8"/>
+<circle cx="410" cy="160" r="6" fill="#00b4d8"/>
+<circle cx="190" cy="160" r="6" fill="#00b4d8"/>
+<circle cx="360" cy="110" r="4" fill="#ff6b35"/>
+<circle cx="240" cy="110" r="4" fill="#ff6b35"/>
+<circle cx="360" cy="210" r="4" fill="#ff6b35"/>
+<circle cx="240" cy="210" r="4" fill="#ff6b35"/>
+<text x="300" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8888a0">Rede Corporativa Multi-sites • Fibra • VPN • Monitoramento</text>
+</svg>
+</div>
+<div class="portfolio-info">
+<h3>Infraestrutura Rede - 5 Filiais</h3>
+<p>Projeto turnkey: cabeamento Cat6a + Fibra 10Gbps, switches gerenciáveis, Wi-Fi 6 corporate, VPN site-to-site, firewall UTM, monitoramento PRTG. SLA 99.9%.</p>
+<div class="portfolio-tech"><span>Cat6a/Fibra</span><span>Wi-Fi 6</span><span>VPN</span><span>PRTG</span><span>SLA 99.9%</span></div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre" class="about" aria-labelledby="about-title">
+<div class="container">
+<header class="section-header">
+<span class="section-tag">Quem somos</span>
+<h2 id="about-title" class="section-title">JCOGENIUS INFORMÁTICA</h2>
+</header>
+<div class="about-grid">
+<div class="about-text">
+<h3>Tecnologia com responsabilidade e proximidade</h3>
+<p>Fundada por <strong>José Carlos</strong>, a JCOGENIUS nasceu da necessidade real de empresas terem um parceiro de TI que fala a língua do negócio, não apenas a da tecnologia.</p>
+<p>Atuamos há mais de 15 anos em São Paulo e Grande São Paulo, atendendo desde microempresas até indústrias de médio porte. Nosso diferencial: atendimento humanizado, transparência total nos custos, e soluções que cabem no seu orçamento e na sua realidade.</p>
+<p>Não vendemos "horas técnicas" — entregamos resultados: site no ar, dados recuperados, rede estável, negócio funcionando.</p>
+<div class="about-stats" role="list" aria-label="Estatísticas">
+<div class="stat" role="listitem"><span class="stat-value" data-target="500">0</span><span class="stat-label">Projetos Entregues</span></div>
+<div class="stat" role="listitem"><span class="stat-value" data-target="97">0</span><span class="stat-label">% Sucesso Recuperação</span></div>
+<div class="stat" role="listitem"><span class="stat-value" data-target="15">0</span><span class="stat-label">Anos de Experiência</span></div>
+<div class="stat" role="listitem"><span class="stat-value" data-target="120">0</span><span class="stat-label">Clientes Ativos</span></div>
+<div class="stat" role="listitem"><span class="stat-value" data-target="24">0</span><span class="stat-label">Horas Suporte/Dia</span></div>
+<div class="stat" role="listitem"><span class="stat-value" data-target="99">0</span><span class="stat-label">% Satisfação</span></div>
+</div>
+</div>
+<div class="about-visual" aria-hidden="true">
+<svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de serviços TI">
+<!-- Background sutil -->
+<rect width="500" height="400" fill="#f8fafc" rx="16"/>
+<!-- Ícones dos 4 pilares em quadrantes -->
+<!-- Site -->
+<g transform="translate(80,80)">
+<rect width="80" height="80" rx="16" fill="#1e3a5f" opacity="0.1"/>
+<rect x="16" y="16" width="48" height="48" rx="12" fill="#1e3a5f"/>
+<path d="M28 30h24M28 40h16M28 50h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<text x="40" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1e3a5f" font-weight="600">Sites & Sistemas</text>
+</g>
+<!-- Dados -->
+<g transform="translate(340,80)">
+<rect width="80" height="80" rx="16" fill="#ff6b35" opacity="0.1"/>
+<rect x="16" y="16" width="48" height="48" rx="12" fill="#ff6b35"/>
+<circle cx="40" cy="40" r="18" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M40 22V58M22 40H58" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<text x="40" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#ff6b35" font-weight="600">Recuperação Dados</text>
+</g>
+<!-- Rede -->
+<g transform="translate(80,240)">
+<rect width="80" height="80" rx="16" fill="#00b4d8" opacity="0.1"/>
+<rect x="16" y="16" width="48" height="48" rx="12" fill="#00b4d8"/>
+<circle cx="40" cy="40" r="22" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M40 18V62M18 40H62" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="25" cy="25" r="3" fill="#fff"/>
+<circle cx="55" cy="25" r="3" fill="#fff"/>
+<circle cx="25" cy="55" r="3" fill="#fff"/>
+<circle cx="55" cy="55" r="3" fill="#fff"/>
+<text x="40" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#00b4d8" font-weight="600">Infraestrutura Redes</text>
+</g>
+<!-- Suporte -->
+<g transform="translate(340,240)">
+<rect width="80" height="80" rx="16" fill="#06d6a0" opacity="0.1"/>
+<rect x="16" y="16" width="48" height="48" rx="12" fill="#06d6a0"/>
+<path d="M40 22L28 34M40 22L52 34M28 34L52 34M40 38L40 58" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#06d6a0" font-weight="600">Suporte & Manutenção</text>
+</g>
+<!-- Centro -->
+<circle cx="250" cy="200" r="50" fill="#1e3a5f" opacity="0.05"/>
+<circle cx="250" cy="200" r="42" fill="none" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="250" y="195" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" fill="#1e3a5f" font-weight="700">JCOGENIUS</text>
+<text x="250" y="215" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8888a0">TI PARA NEGÓCIOS</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato" class="contact" aria-labelledby="contact-title">
+<div class="container">
+<header class="section-header">
+<span class="section-tag">Vamos conversar</span>
+<h2 id="contact-title" class="section-title">Solicite seu Orçamento</h2>
+</header>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Fale direto com quem resolve</h3>
+<p>Sem robôs, sem filas de call center. Você fala com o <strong>José Carlos</strong>, técnico responsável, que entende seu problema e propõe a solução na primeira conversa.</p>
+<div class="contact-methods">
+<a href="https://wa.me/5511966922480" target="_blank" rel="noopener noreferrer" class="contact-method">
+<svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.182.05-.367-.025-.52-.075-.149-.667-1.611-.916-2.206-.249-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-.468-.052 10.35 10.35 0 01-.455-.34 10.66 10.66 0 01-.222-.563c-.048-.236-.18-.418-.355-.497a9.17 9.17 0 01-1.441-.607c-.453-.149-.993-.22-1.534-.148-.848.11-1.465.515-1.604 1.072-.158.62-.21 1.303-.099 1.971.094.564.436 1.313 1.242 2.245.804.932 1.77 2.234 2.127 2.973.052.107.168.482.11.57-.059.089-.487.172-.61.227a26.58 26.58 0 01-1.68.79 23.28 23.28 0 01-1.5.405c-.236.075-.46.1-.68.062-.22-.04-.207-.213-.172-.47.026-.206.268-.42.48-.55.52-.305 1.31-.823 1.938-1.36.626-.536.93-.803 1.112-1.03.182-.227.207-.544.11-.758-.097-.213-.36-.37-.667-.474-.307-.105-.78-.017-1.135.155-.355.172-.642.458-.815.816-.173.357-.207.74-.148 1.053.059.313.249.69.52 1.14.27.45.543.91.815 1.38.272.47.42.758.457.877.038.12.025.243-.025.317a1.37 1.37 0 01-.48.408c-.173.105-.36.148-.57.106-.35-.07-1.033-.372-1.438-.587-.47-.24-.892-.358-1.275-.45-.383-.092-.825-.03-.98.225-.155.255-.39.57-.615.976-.21.366-.34.75-.358 1.152-.018.402.13.81.39 1.11.247.286.656.836 1.36 1.025.37.095.847-.008 1.191-.295.345-.287.588-.644.588-1.082 0-.328-.21-.732-.367-.97-.149-.223-.51-.608-.857-.947-.347-.338-.576-.547-.727-.673-.15-.124-.313-.194-.476-.173-.163.02-.48.108-.718.316-.236.208-.45.527-.486.634-.036.107-.163.148-.222.198-.139.113-.908.422-1.135.506h-.032z"/></svg>
+<span>WhatsApp: (11) 96692-2480</span>
+<small>Resposta em minutos</small>
+</a>
+<a href="tel:+5511966922480" class="contact-method">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<span>Ligação: (11) 96692-2480</span>
+<small>Comercial: 9h-18h</small>
+</a>
+<a href="mailto:contato@jcogenius.com.br" class="contact-method">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+<span>E-mail: contato@jcogenius.com.br</span>
+<small>Resposta em até 24h</small>
+</a>
+<a href="#" class="contact-method">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0v-8a2 2 0 0 1 2-2h2a2 2 0 0 0 2-2z"></path></svg>
+<span>Atendimento Presencial SP/Grande SP</span>
+<small>Agende sua visita</small>
+</a>
+</div>
+</div>
+<form class="form-wrap" id="contact-form" novalidate>
+<div class="form-group"><label for="name">Nome Completo</label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Seu nome"></div>
+<div class="form-group"><label for="email">E-mail</label><input type="email" id="email" name="email" required autocomplete="email" placeholder="seu@email.com"></div>
+<div class="form-group"><label for="phone">WhatsApp / Telefone</label><input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(11) 9xxxx-xxxx"></div>
+<div class="form-group"><label for="service">Serviço de Interesse</label><select id="service" name="service" required style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;font-family:var(--font-ui);font-size:1rem;color:var(--fg)"><option value="">Selecione</option><option value="sites">Criação de Sites / E-commerce</option><option value="dados">Recuperação de Dados (HDD, SSD, Pen Drive)</option><option value="redes">Infraestrutura de Redes / Internet</option><option value="suporte">Suporte & Manutenção TI</option><option value="outro">Outro / Avaliação Completa</option></select></div>
+<div class="form-group"><label for="message">Descreva sua necessidade</label><textarea id="message" name="message" required placeholder="Conte o que precisa: tipo de site, sintomas do HD/SSD, tamanho da rede, etc."></textarea></div>
+<button type="submit" class="btn btn-primary form-submit btn-lg"><span>Enviar Solicitação</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg></button>
+<div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo" aria-label="JCOGENIUS INFORMÁTICA - Início">
+<img src="logo.png" alt="JCOGENIUS INFORMÁTICA" class="logo-img" style="height:56px;" loading="lazy">
+<span class="logo-text">JCOGENIUS INFORMÁTICA</span>
+<span class="logo-sub">Soluções Completas em Tecnologia da Informação</span>
+</a>
+<p>Tecnologia que resolve. Atendimento que acolhe. Resultados que aparecem.</p>
+<div class="social">
+<a href="https://wa.me/5511966922480" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.182.05-.367-.025-.52-.075-.149-.667-1.611-.916-2.206-.249-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-.468-.052 10.35 10.35 0 01-.455-.34 10.66 10.66 0 01-.222-.563c-.048-.236-.18-.418-.355-.497a9.17 9.17 0 01-1.441-.607c-.453-.149-.993-.22-1.534-.148-.848.11-1.465.515-1.604 1.072-.158.62-.21 1.303-.099 1.971.094.564.436 1.313 1.242 2.245.804.932 1.77 2.234 2.127 2.973.052.107.168.482.11.57-.059.089-.487.172-.61.227a26.58 26.58 0 01-1.68.79 23.28 23.28 0 01-1.5.405c-.236.075-.46.1-.68.062-.22-.04-.207-.213-.172-.47.026-.206.268-.42.48-.55.52-.305 1.31-.823 1.938-1.36.626-.536.93-.803 1.112-1.03.182-.227.207-.544.11-.758-.097-.213-.36-.37-.667-.474-.307-.105-.78-.017-1.135.155-.355.172-.642.458-.815.816-.173.357-.207.74-.148 1.053.059.313.249.69.52 1.14.27.45.543.91.815 1.38.272.47.42.758.457.877.038.12.025.243-.025.317a1.37 1.37 0 01-.48.408c-.173.105-.36.148-.57.106-.35-.07-1.033-.372-1.438-.587-.47-.24-.892-.358-1.275-.45-.383-.092-.825-.03-.98.225-.155.255-.39.57-.615.976-.21.366-.34.75-.358 1.152-.018.402.13.81.39 1.11.247.286.656.836 1.36 1.025.37.095.847-.008 1.191-.295.345-.287.588-.644.588-1.082 0-.328-.21-.732-.367-.97-.149-.223-.51-.608-.857-.947-.347-.338-.576-.547-.727-.673-.15-.124-.313-.194-.476-.173-.163.02-.48.108-.718.316-.236.208-.45.527-.486.634-.036.107-.163.148-.222.198-.139.113-.908.422-1.135.506h-.032z"/></svg></a>
+<a href="https://linkedin.com/company/jcogenius" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://github.com/jcogenius" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="mailto:contato@jcogenius.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+</div>
+</div>
+<nav class="footer-column" aria-label="Serviços"><h4>Serviços</h4><ul><li><a href="#servicos">Criação de Sites & E-commerce</a></li><li><a href="#servicos">Recuperação de Dados</a></li><li><a href="#servicos">Infraestrutura de Redes</a></li><li><a href="#servicos">Suporte & Manutenção TI</a></li></ul></nav>
+<nav class="footer-column" aria-label="Empresa"><h4>Empresa</h4><ul><li><a href="#sobre">Sobre Nós</a></li><li><a href="#casos">Casos de Sucesso</a></li><li><a href="#contato">Contato</a></li><li><a href="#">Blog & Dicas</a></li></ul></nav>
+<nav class="footer-column" aria-label="Legal"><h4>Legal</h4><ul><li><a href="#">Política de Privacidade</a></li><li><a href="#">Termos de Uso</a></li><li><a href="#">LGPD</a></li></ul></nav>
+</div>
+<div class="footer-bottom">
+<p>© 2025 JCOGENIUS INFORMÁTICA. Todos os direitos reservados.</p>
+<div class="legal"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a><a href="#">LGPD</a></div>
+</div>
+</div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5511966922480" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar no WhatsApp">
+<button class="whatsapp-btn" type="button">
+<svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.182.05-.367-.025-.52-.075-.149-.667-1.611-.916-2.206-.249-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-.468-.052 10.35 10.35 0 01-.455-.34 10.66 10.66 0 01-.222-.563c-.048-.236-.18-.418-.355-.497a9.17 9.17 0 01-1.441-.607c-.453-.149-.993-.22-1.534-.148-.848.11-1.465.515-1.604 1.072-.158.62-.21 1.303-.099 1.971.094.564.436 1.313 1.242 2.245.804.932 1.77 2.234 2.127 2.973.052.107.168.482.11.57-.059.089-.487.172-.61.227a26.58 26.58 0 01-1.68.79 23.28 23.28 0 01-1.5.405c-.236.075-.46.1-.68.062-.22-.04-.207-.213-.172-.47.026-.206.268-.42.48-.55.52-.305 1.31-.823 1.938-1.36.626-.536.93-.803 1.112-1.03.182-.227.207-.544.11-.758-.097-.213-.36-.37-.667-.474-.307-.105-.78-.017-1.135.155-.355.172-.642.458-.816-.173.357-.207.74-.148 1.053.059.313.249.69.52 1.14.27.45.543.91.815 1.38.272.47.42.758.457.877.038.12.025.243-.025.317a1.37 1.37 0 01-.48.408c-.173.105-.36.148-.57.106-.35-.07-1.033-.372-1.438-.587-.47-.24-.892-.358-1.275-.45-.383-.092-.825-.03-.98.225-.155.255-.39.57-.615.976-.21.366-.34.75-.358 1.152-.018.402.13.81.39 1.11.247.286.656.836 1.36 1.025.37.095.847-.008 1.191-.295.345-.287.588-.644.588-1.082 0-.328-.21-.732-.367-.97-.149-.223-.51-.608-.857-.947-.347-.338-.576-.547-.727-.673-.15-.124-.313-.194-.476-.173-.163.02-.48.108-.718.316-.236.208-.45.527-.486.634-.036.107-.163.148-.222.198-.139.113-.908.422-1.135.506h-.032z"/></svg>
+<span>Falar no WhatsApp</span>
+</button>
+</a>
+
+<script>
+(function(){'use strict';
+
+// Counter animation
+function animateCounters(){
+  document.querySelectorAll('.stat-value[data-target]').forEach(el=>{
+    const target=parseFloat(el.dataset.target);
+    const isInt=Number.isInteger(target);
+    const suffix=el.textContent.includes('%')?'%':'';
+    let current=0;
+    const duration=2000;
+    const start=performance.now();
+    function step(now){
+      const progress=Math.min((now-start)/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      current=target*eased;
+      el.textContent=(isInt?Math.round(current):current.toFixed(1))+suffix;
+      if(progress<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+// Intersection Observer for counters
+const counterObserver=new IntersectionObserver((entries,obs)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateCounters();
+      obs.unobserve(entry.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.about-stats').forEach(el=>counterObserver.observe(el));
+
+// Form handling
+const form=document.getElementById('contact-form');
+const statusEl=document.getElementById('form-status');
+form?.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  statusEl.className='form-status';
+  statusEl.textContent='Enviando...';
+  statusEl.style.display='block';
+  
+  const data=new FormData(form);
+  // Simulação de envio (substitua por endpoint real)
+  await new Promise(r=>setTimeout(r,1500));
+  
+  statusEl.className='form-status success';
+  statusEl.innerHTML='✓ Mensagem enviada! Retornaremos em breve via WhatsApp ou e-mail.';
+  form.reset();
+});
+
+// Mobile menu toggle
+const toggle=document.querySelector('.mobile-toggle');
+const nav=document.querySelector('nav ul');
+toggle?.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',open);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      nav?.classList.remove('open');
+      toggle?.setAttribute('aria-expanded','false');
+    }
+  });
+});
+
+// Header scroll shadow
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  const header=document.querySelector('header');
+  const current=window.scrollY;
+  if(current>20)header.style.boxShadow='var(--shadow)';
+  else header.style.boxShadow='none';
+  lastScroll=current;
+},{passive:true});
+
+})();
+</script>
+</body>
+</html>

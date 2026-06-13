@@ -1,0 +1,32 @@
+{
+  "name": "jcogenius-site",
+  "version": "1.0.0",
+  "description": "JCOGENIUS INFORMÁTICA - Site institucional cyberpunk/matrix",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev . --port 8788",
+    "deploy": "wrangler pages deploy . --project-name=jcogenius-site",
+    "deploy:preview": "wrangler pages deploy . --project-name=jcogenius-site --branch=preview",
+    "preview": "npm run deploy:preview",
+    "login": "wrangler login",
+    "whoami": "wrangler whoami",
+    "tail": "wrangler pages deployment tail --project-name=jcogenius-site"
+  },
+  "keywords": [
+    "jcogenius",
+    "informatica",
+    "cyberpunk",
+    "matrix",
+    "cloudflare-pages",
+    "static-site"
+  ],
+  "author": "JCOGENIUS INFORMÁTICA <contato@jcogenius.com.br>",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.60.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

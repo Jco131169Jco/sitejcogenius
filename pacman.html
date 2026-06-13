@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAC-MAN | JCOGENIUS</title>
+<style>
+:root{--bg:#000;--wall:#00f;--dot:#ffb8aa;--power:#ff0;--pac:#ff0;--ghost1:#f00;--ghost2:#0ff;--ghost3:#ffb8ff;--ghost4:#ffb852;--scared:#21f;--text:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+h1{font-size:clamp(1.5rem,5vw,3rem);letter-spacing:.2em;text-transform:uppercase}
+.stats{display:flex;gap:32px;font-size:1.2rem}
+canvas{border:4px solid var(--wall);box-shadow:0 0 32px #00f8;background:#000}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button{background:#111;border:2px solid var(--wall);color:var(--text);font-family:inherit;font-size:1rem;padding:12px 24px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--pac);box-shadow:0 0 16px #ff08}
+@media(max-width:500px){canvas{width:100%;height:auto}button{flex:1;min-width:120px}}
+</style>
+</head>
+<body>
+<h1>PAC-MAN</h1>
+<div class="stats">
+<div>Score: <span id="score">0</span></div>
+<div>Vidas: <span id="lives">3</span></div>
+<div>Nível: <span id="level">1</span></div>
+</div>
+<canvas id="game" width="560" height="620"></canvas>
+<div class="controls">
+<button id="btnStart">Iniciar</button>
+<button id="btnPause">Pausar</button>
+</div>
+<script>
+const C=20,R=31,T=28;
+const MAP=[
+"############################",
+"#............##............#",
+"#.####.#####.##.#####.####.#",
+"#o####.#####.##.#####.####o#",
+"#.####.#####.##.#####.####.#",
+"#..........................#",
+"#.####.##.########.##.####.#",
+"#.####.##.########.##.####.#",
+"#......##....##....##......#",
+"######.##### ## #####.######",
+"     #.##### ## #####.#     ",
+"     #.##          ##.#     ",
+"     #.## ###  ### ##.#     ",
+"######.## #      # ##.######",
+"      .  # #      # #  .    ",
+"######.## #      # ##.######",
+"     #.## ######## ##.#     ",
+"     #.##          ##.#     ",
+"     #.## ######## ##.#     ",
+"######.## ######## ##.######",
+"#............##............#",
+"#.####.#####.##.#####.####.#",
+"#.####.#####.##.#####.####.#",
+"#o..##................##..o#",
+"###.##.##.########.##.##.###",
+"###.##.##.########.##.##.###",
+"#......##....##....##......#",
+"#.##########.##.##########.#",
+"#.##########.##.##########.#",
+"#..........................#",
+"############################"
+];
+
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height;
+
+let score=0,lives=3,level=1,frame=0,running=false,paused=false;
+let pac={x:14,y:23,dx:0,dy:0,nextDx:0,nextDy:0,anim:0,dir:0};
+const ghosts=[
+{id:0,x:13.5,y:14,dx:0,dy:0,color:'#f00',target:{x:25,y:0},scared:false,eyes:false},
+{id:1,x:14.5,y:14,dx:0,dy:0,color:'#0ff',target:{x:0,y:0},scared:false,eyes:false},
+{id:2,x:15.5,y:14,dx:0,dy:0,color:'#ffb8ff',target:{x:25,y:30},scared:false,eyes:false},
+{id:3,x:16.5,y:14,dx:0,dy:0,color:'#ffb852',target:{x:0,y:30},scared:false,eyes:false}
+];
+let dots=0,powerTimer=0,ghostEaten=0;
+
+function init(){
+score=0;lives=3;level=1;frame=0;
+document.getElementById('score').textContent=0;
+document.getElementById('lives').textContent=3;
+document.getElementById('level').textContent=1;
+resetPositions();
+}
+
+function resetPositions(){
+pac={x:14,y:23,dx:0,dy:0,nextDx:0,nextDy:0,anim:0,dir:0};
+ghosts.forEach((g,i)=>{
+g.x=[13.5,14.5,15.5,16.5][i];
+g.y=14;
+g.dx=0;g.dy=0;
+g.scared=false;g.eyes=false;
+});
+spawnDots();
+}
+
+function spawnDots(){
+dots=0;
+for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+const c=MAP[y][x];
+if(c==='.'||c==='o')dots++;
+}
+}
+
+function isWall(x,y){
+if(x<0||x>=C||y<0||y>=R)return true;
+return MAP[y][x]==='#';
+}
+
+function canMove(x,y,dx,dy){
+return !isWall(Math.floor(x+dx),Math.floor(y+dy));
+}
+
+function getValidDirs(x,y,exclude){
+const dirs=[];
+[[1,0],[0,1],[-1,0],[0,-1]].forEach(([dx,dy],i)=>{
+if(exclude&&i===exclude)return;
+if(canMove(x,y,dx,dy))dirs.push(i);
+});
+return dirs;
+}
+
+function ghostAI(g){
+if(g.eyes){
+const tx=14.5,ty=14;
+const dx=Math.sign(tx-g.x),dy=Math.sign(ty-g.y);
+if(Math.abs(tx-g.x)<0.1&&Math.abs(ty-g.y)<0.1){
+g.eyes=false;g.scared=false;g.x=tx;g.y=ty;g.dx=0;g.dy=0;
+}
+g.x+=dx*0.15;g.y+=dy*0.15;
+return;
+}
+if(g.scared){
+const dirs=getValidDirs(g.x,g.y);
+if(dirs.length)g.dx=[1,0,-1,0][dirs[Math.floor(Math.random()*dirs.length)]],g.dy=[0,1,0,-1][dirs[0]];
+}else{
+const tx=g.target.x,ty=g.target.y;
+const dirs=getValidDirs(g.x,g.y);
+let best=dirs[0],bestDist=Infinity;
+dirs.forEach(d=>{
+const nx=g.x+[1,0,-1,0][d],ny=g.y+[0,1,0,-1][d];
+const dist=Math.hypot(nx-tx,ny-ty);
+if(dist<bestDist){bestDist=dist;best=d;}
+});
+g.dx=[1,0,-1,0][best];g.dy=[0,1,0,-1][best];
+}
+g.x+=g.dx*0.08;g.y+=g.dy*0.08;
+}
+
+function updatePac(){
+if(pac.nextDx!==0||pac.nextDy!==0){
+if(canMove(pac.x,pac.y,pac.nextDx,pac.nextDy)){
+pac.dx=pac.nextDx;pac.dy=pac.nextDy;
+pac.nextDx=0;pac.nextDy=0;
+}
+}
+if(pac.dx!==0||pac.dy!==0){
+if(canMove(pac.x,pac.y,pac.dx,pac.dy)){
+pac.x+=pac.dx*0.1;pac.y+=pac.dy*0.1;
+pac.anim+=0.2;
+}else{pac.dx=0;pac.dy=0;}
+}
+if(pac.x<0)pac.x=C-0.1;if(pac.x>=C)pac.x=0.1;
+const gx=Math.floor(pac.x),gy=Math.floor(pac.y);
+if(MAP[gy][gx]==='.'){
+MAP[gy]=MAP[gy].substring(0,gx)+' '+MAP[gy].substring(gx+1);
+score+=10;dots--;
+document.getElementById('score').textContent=score;
+}
+if(MAP[gy][gx]==='o'){
+MAP[gy]=MAP[gy].substring(0,gx)+' '+MAP[gy].substring(gx+1);
+score+=50;dots--;powerTimer=600;ghostEaten=0;
+ghosts.forEach(g=>{g.scared=true;});
+document.getElementById('score').textContent=score;
+}
+if(dots===0){levelUp();}
+}
+
+function levelUp(){
+level++;document.getElementById('level').textContent=level;
+resetPositions();
+}
+
+function checkCollisions(){
+ghosts.forEach(g=>{
+const dist=Math.hypot(pac.x-g.x,pac.y-g.y);
+if(dist<0.9){
+if(g.scared&&!g.eyes){
+g.eyes=true;g.scared=false;ghostEaten++;
+score+=200*ghostEaten;document.getElementById('score').textContent=score;
+}else if(!g.eyes){
+loseLife();
+}
+}
+});
+}
+
+function loseLife(){
+lives--;document.getElementById('lives').textContent=lives;
+if(lives<=0){gameOver();return;}
+setTimeout(()=>resetPositions(),1000);
+}
+
+function gameOver(){
+running=false;
+alert('GAME OVER\nScore: '+score);
+init();
+}
+
+function updatePower(){
+if(powerTimer>0){
+powerTimer--;
+if(powerTimer===0){
+ghosts.forEach(g=>{if(!g.eyes)g.scared=false;});
+}
+}
+}
+
+function draw(){
+ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#00f';ctx.lineWidth=3;
+for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+const cx=x*T+T/2,cy=y*T+T/2;
+if(MAP[y][x]==='#'){
+ctx.beginPath();
+ctx.moveTo(x*T,cy);ctx.lineTo(x*T+T,cy);
+ctx.moveTo(cx,y*T);ctx.lineTo(cx,y*T+T);
+ctx.stroke();
+}else if(MAP[y][x]==='.'){
+ctx.fillStyle='#ffb8aa';ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
+}else if(MAP[y][x]==='o'){
+ctx.fillStyle='#ff0';ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();
+}
+}
+ghosts.forEach(g=>{
+const cx=g.x*T+T/2,cy=g.y*T+T/2;
+ctx.fillStyle=g.eyes?'#fff':(g.scared?(powerTimer<100&&powerTimer%20<10?'#fff':'#21f'):g.color);
+ctx.beginPath();
+ctx.arc(cx,cy,T/2-2,Math.PI,0);ctx.lineTo(cx+T/2-2,cy+T/2-2);
+let wave=4;
+for(let i=0;i<3;i++){
+ctx.lineTo(cx+(T/2-2)*(1-i*0.5),cy+T/2-2);
+ctx.lineTo(cx+(T/2-2)*(0.5-i*0.5),cy+T/2+2);
+}
+ctx.closePath();ctx.fill();
+if(!g.eyes){
+ctx.fillStyle='#000';
+const px=g.dx>0?3:g.dx<0?-3:0,py=g.dy>0?3:g.dy<0?-3:0;
+ctx.beginPath();ctx.arc(cx-4+px,cy-2+py,3,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(cx+4+px,cy-2+py,3,0,Math.PI*2);ctx.fill();
+}else{
+ctx.fillStyle='#00f';
+ctx.beginPath();ctx.arc(cx-4,cy-2,3,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(cx+4,cy-2,3,0,Math.PI*2);ctx.fill();
+}
+});
+const cx=pac.x*T+T/2,cy=pac.y*T+T/2;
+const mouth=Math.abs(Math.sin(pac.anim))*Math.PI/3;
+ctx.fillStyle='#ff0';
+ctx.beginPath();
+ctx.arc(cx,cy,T/2-2,pac.dir===0?mouth:pac.dir===1?Math.PI/2+mouth:pac.dir===2?Math.PI+mouth:3*Math.PI/2+mouth,
+pac.dir===0?2*Math.PI-mouth:pac.dir===1?5*Math.PI/2-mouth:pac.dir===2?3*Math.PI-mouth:7*Math.PI/2-mouth);
+ctx.lineTo(cx,cy);ctx.closePath();ctx.fill();
+ctx.fillStyle='#000';ctx.beginPath();ctx.arc(cx-4,cy-6,2,0,Math.PI*2);ctx.fill();
+}
+
+function loop(){
+if(!running||paused)return;
+frame++;
+updatePac();ghosts.forEach(ghostAI);checkCollisions();updatePower();draw();
+requestAnimationFrame(loop);
+}
+
+document.addEventListener('keydown',e=>{
+if(!running)return;
+if(e.key==='ArrowUp'||e.key==='w'){pac.nextDx=0;pac.nextDy=-1;pac.dir=3;}
+else if(e.key==='ArrowDown'||e.key==='s'){pac.nextDx=0;pac.nextDy=1;pac.dir=1;}
+else if(e.key==='ArrowLeft'||e.key==='a'){pac.nextDx=-1;pac.nextDy=0;pac.dir=2;}
+else if(e.key==='ArrowRight'||e.key==='d'){pac.nextDx=1;pac.nextDy=0;pac.dir=0;}
+else if(e.key===' '){paused=!paused;}
+else if(e.key==='Enter'&&!running){startGame();}
+});
+
+document.getElementById('btnStart').onclick=startGame;
+document.getElementById('btnPause').onclick=()=>{if(running)paused=!paused;};
+
+function startGame(){
+if(running)return;
+init();running=true;paused=false;loop();
+}
+
+draw();
+</script>
+</body>
+</html>
